@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPA Calculator - Calculate Your Academic Success</title>
+  <meta name="description" content="Calculate your GPA and CGPA easily with our beautiful GPA Calculator">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-container">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="gradient-orb orb-4"></div>
+    <div class="grid-overlay"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <div class="toggle-track">
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </div>
+  </button>
+
+  <!-- Main App Container -->
+  <main class="app-container">
+    <!-- Home Section -->
+    <section id="homeSection" class="home-section">
+      <!-- Left Side - Hero Content -->
+      <div class="hero-side">
+        <div class="hero-content">
+          <div class="badge animate-in">
+            <span class="badge-dot"></span>
+            <span>Academic Excellence</span>
+          </div>
+          <h1 class="hero-title animate-in" style="--delay: 0.1s">
+            <span class="title-gradient">Grade Point Average</span>
+            <span class="title-white">Calculator</span>
+          </h1>
+          <p class="hero-description animate-in" style="--delay: 0.2s">
+            Calculate your semester GPA and cumulative GPA with precision. 
+            Track your academic journey effortlessly.
+          </p>
+          
+          <!-- Feature Pills -->
+          <div class="feature-pills animate-in" style="--delay: 0.3s">
+            <div class="pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Instant Results</span>
+            </div>
+            <div class="pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>Accurate</span>
+            </div>
+            <div class="pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+              <span>Multi-Semester</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Floating Stats -->
+        <div class="floating-stats animate-in" style="--delay: 0.4s">
+          <div class="stat-card stat-1">
+            <span class="stat-value">4.0</span>
+            <span class="stat-label">Max GPA</span>
+          </div>
+          <div class="stat-card stat-2">
+            <span class="stat-value">A</span>
+            <span class="stat-label">Target</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Form -->
+      <div class="form-side">
+        <div class="form-card animate-in" style="--delay: 0.2s">
+          <div class="form-glow"></div>
+          <div class="form-inner">
+            <div class="form-header">
+              <div class="form-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <path d="M8 6h8M8 10h8M8 14h4"></path>
+                </svg>
+              </div>
+              <h2>Get Started</h2>
+              <p>Enter your details below</p>
+            </div>
+            
+            <form id="initialForm" class="form-body">
+              <div class="input-group">
+                <label for="numSemester">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span>Semesters</span>
+                </label>
+                <div class="input-wrapper">
+                  <input type="number" id="numSemester" value="1" min="1" max="12" required>
+                  <div class="input-hint">1-12 semesters</div>
+                </div>
+              </div>
+              
+              <div class="input-group">
+                <label for="numCourses">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                  <span>Courses</span>
+                </label>
+                <div class="input-wrapper">
+                  <input type="number" id="numCourses" value="4" min="1" max="7" required>
+                  <div class="input-hint">1-7 courses</div>
+                </div>
+              </div>
+              
+              <div id="initialError" class="error-message hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span id="initialErrorText"></span>
+              </div>
+              
+              <button type="submit" class="submit-btn">
+                <span class="btn-text">Calculate GPA</span>
+                <span class="btn-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                  </svg>
+                </span>
+                <div class="btn-glow"></div>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculatorSection" class="calculator-section hidden">
+      <div class="calc-container">
+        <!-- Header -->
+        <div class="calc-header">
+          <button id="backBtn" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            <span>Back</span>
+          </button>
+          <div class="calc-title-group">
+            <h1 class="calc-title">
+              <span class="title-gradient">Enter</span> Your Grades
+            </h1>
+          </div>
+        </div>
+
+        <!-- Calculator Content -->
+        <div class="calc-content">
+          <form id="calculatorForm" class="calc-form">
+            <!-- Courses Grid -->
+            <div class="courses-section">
+              <div class="section-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span>Current Semester</span>
+              </div>
+              <div id="coursesContainer" class="courses-grid"></div>
+            </div>
+
+            <!-- Previous Semesters -->
+            <div id="previousSemestersSection" class="prev-section hidden">
+              <div class="section-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <span>Previous GPAs</span>
+              </div>
+              <div id="semestersContainer" class="semesters-grid"></div>
+            </div>
+
+            <button type="submit" class="submit-btn calc-submit">
+              <span class="btn-text">Calculate</span>
+              <span class="btn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="8" y1="6" x2="16" y2="6"></line>
+                  <line x1="16" y1="14" x2="16" y2="18"></line>
+                  <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path>
+                </svg>
+              </span>
+              <div class="btn-glow"></div>
+            </button>
+          </form>
+
+          <!-- Results Panel -->
+          <div id="resultsSection" class="results-panel hidden">
+            <div class="results-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>Results</span>
+            </div>
+            
+            <div class="results-cards">
+              <div class="result-card gpa-card">
+                <div class="result-label">Semester GPA</div>
+                <div class="result-value" id="gpaValue">0.000</div>
+                <div class="result-grade" id="gpaGrade">Grade: A</div>
+                <div class="result-ring">
+                  <svg viewBox="0 0 36 36">
+                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="ring-progress gpa-ring" id="gpaRing" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  </svg>
+                </div>
+              </div>
+              
+              <div class="result-card cgpa-card">
+                <div class="result-label">Cumulative GPA</div>
+                <div class="result-value" id="cgpaValue">0.000</div>
+                <div class="result-grade" id="cgpaGrade">Grade: A</div>
+                <div class="result-ring">
+                  <svg viewBox="0 0 36 36">
+                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="ring-progress cgpa-ring" id="cgpaRing" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="performance-bar">
+              <div class="perf-label">Performance</div>
+              <div class="perf-track">
+                <div id="progressBar" class="perf-fill"></div>
+              </div>
+              <div id="performanceText" class="perf-text">Calculating...</div>
+            </div>
+
+            <button type="button" id="calculateAgainBtn" class="reset-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 4v6h6M23 20v-6h-6"></path>
+                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+              </svg>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
